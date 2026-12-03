@@ -8,7 +8,7 @@
 
 An embedded system that **automatically controls the speed of a DC fan based on ambient temperature**. An **LM35** sensor measures temperature, an **ADC0804** digitizes it, and an **AT89C51 (8051)** programmed in **Assembly** averages the readings and drives the fan through a **ULN2003A** using PWM.
 
-> B.Tech mini project, Department of Electronics & Communication Engineering,
+> B.Tech micro project, Department of Electronics & Communication Engineering,
 > Rajagiri School of Engineering & Technology (Autonomous), Kochi.
 > Guide: **Dr. Tressa Micheal**
 
