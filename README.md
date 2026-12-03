@@ -8,9 +8,8 @@
 
 An embedded system that **automatically controls the speed of a DC fan based on ambient temperature**. An **LM35** sensor measures temperature, an **ADC0804** digitizes it, and an **AT89C51 (8051)** programmed in **Assembly** averages the readings and drives the fan through a **ULN2003A** using PWM.
 
-> B.Tech micro project, Department of Electronics & Communication Engineering,
+> Micro project, Department of Electronics & Communication Engineering,
 > Rajagiri School of Engineering & Technology (Autonomous), Kochi.
-> Guide: **Dr. Tressa Micheal**
 
 ---
 
@@ -23,10 +22,8 @@ An embedded system that **automatically controls the speed of a DC fan based on 
 - [Control Logic & Thresholds](#-control-logic--thresholds)
 - [Algorithm](#-algorithm)
 - [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
 - [Results](#-results)
 - [Future Scope](#-future-scope)
-- [Team](#-team)
 - [References](#-references)
 
 ---
@@ -62,10 +59,10 @@ An embedded system that **automatically controls the speed of a DC fan based on 
 ## 🗺️ Block Diagram
 
 ```
-┌──────────────┐    ┌──────────┐    ┌────────────────┐    ┌────────────┐    ┌────────┐
-│ LM35 Temp.   │───▶│ ADC0804  │───▶│ 8051           │───▶│ PWM Signal │───▶│ DC Fan │
-│ Sensor       │    │          │    │ Microcontroller│    │ (via ULN2003A)│  │        │
-└──────────────┘    └──────────┘    └────────────────┘    └────────────┘    └────────┘
+┌──────────────┐    ┌──────────┐    ┌────────────────┐    ┌───────────────┐    ┌────────┐
+│ LM35 Temp.   │───▶│ ADC0804  │───▶│ 8051           │───▶│ PWM Signal    │───▶│ DC Fan │
+│ Sensor       │    │          │    │ Microcontroller│    │ (ULN2003A)    │    │        │
+└──────────────┘    └──────────┘    └────────────────┘    └───────────────┘    └────────┘
 ```
 
 ---
@@ -105,7 +102,7 @@ The ADC value is the average of 4 readings.
 | 17 – 23 | ~33 – 47 °C | **50% PWM** |
 | ≥ 24 | ~47 °C and above | **FULL ON** |
 
-- **PWM:** 50% duty cycle, produced by toggling the fan pin on alternate counts of a 100-step loop (3 ms per step).
+- **PWM:** 50% duty cycle, produced by toggling the fan pin on alternate counts of a 100-step loop.
 - **Averaging:** 4 samples are summed and divided by 4 (two right-rotates).
 - **Timeout:** if the ADC's `INTR` doesn't go LOW within ~200 ms, the read returns 0 safely.
 
@@ -131,34 +128,10 @@ The ADC value is the average of 4 readings.
 │   └── fan_control.asm       # Assembly source (Keil µVision)
 ├── hex/
 │   └── fan_control.hex       # Compiled HEX file
-├── images/
-│   ├── block_diagram.png
-│   ├── circuit_diagram.jpg
-│   └── hardware_demo.jpg
 ├── docs/
 │   └── Project_Report.pdf    # Full project report
 └── README.md
 ```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- [Keil µVision](https://www.keil.com/demo/eval/c51.htm) (C51 toolchain)
-- Proteus (optional, for simulation) or an AT89C51 programmer for hardware
-
-### Build & Run
-```bash
-git clone https://github.com/<your-username>/Temperature-Controlled-Fan-Using-PWM-8051-Microcontroller.git
-```
-1. Open Keil µVision and create a new project for **AT89C51**.
-2. Add `src/fan_control.asm` to the project.
-3. Enable **Create HEX File** under *Options for Target → Output*.
-4. Build with `F7`.
-5. Load the HEX file into Proteus or flash it to the microcontroller.
-
-**Clock:** 11.0592 MHz crystal (the delay routines are timed for this frequency).
 
 ---
 
@@ -183,15 +156,8 @@ ADC averaging and threshold-based control gave **stable performance** with reduc
 
 ---
 
-
----
-
 ## 📚 References
 - AT89C51 Datasheet
 - LM35 Datasheet
 - ADC0804 Datasheet
 - *The 8051 Microcontroller and Embedded Systems*, Muhammad Ali Mazidi
-
----
-
-⭐ If you found this project useful, please give it a star!
